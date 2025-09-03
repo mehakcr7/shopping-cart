@@ -1,0 +1,33 @@
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.btn {
+  margin-top: auto;
+}
+body{
+    background-color: black;
+}

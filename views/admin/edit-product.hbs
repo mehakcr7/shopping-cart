@@ -1,0 +1,44 @@
+<section class="container mt-5">
+  <h2 class="mb-4">Edit Product</h2>
+  <form action="/admin/edit-product/{{product._id}}" method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label for="name" class="form-label">Product Name</label>
+      <input type="text" value="{{product.name}}" class="form-control" id="name" name="name" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="3" required>{{product.description}}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="price" class="form-label">Price (₹)</label>
+      <input type="number" class="form-control" id="price" name="price" value="{{product.price}}" step="0.01" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="image" class="form-label">Product Image</label>
+     <img
+                style="width: 50px; height: 50px;"
+                src="/images/product-images/{{product._id}}.jpg"
+                alt="Product Image"
+                id="imageView"
+                class="mb-3"
+              />
+      <input type="file" class="form-control" id="image" name="Image" accept="image/*"  onchange="viewImage(event)"/>
+      <small class="form-text text-muted">Upload only if you want to replace the image.</small>
+    </div>
+
+    <button type="submit"  class="btn btn-primary">Update Product</button>
+    <a href="/admin" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</section>
+
+<script>
+  function viewImage(event) {
+    const preview = document.getElementById('imageView'); // ✅ now it matches
+    preview.src = URL.createObjectURL(event.target.files[0]);
+  }
+</script>
+
+
